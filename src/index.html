@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Veggix PDF Converter - Convert PDF documents into editable formats.">
+
+    <title>Veggix PDF Converter</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="brand">
+                <div class="brand-icon">V</div>
+
+                <div>
+                    <h1>Veggix PDF Converter</h1>
+                    <span>PDF Conversion Studio</span>
+                </div>
+            </div>
+
+            <div class="header-right">
+
+                <span class="version">VERSION 1.0.0</span>
+
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    Ready
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- LEFT PANEL: PDF DOCUMENTS -->
+            <section class="panel files-panel">
+
+                <div class="panel-heading">
+
+                    <h2>PDF Documents</h2>
+
+                    <span class="counter" id="file-counter">
+                        0 FILES
+                    </span>
+
+                </div>
+
+                <!-- PDF DROP ZONE -->
+                <div class="drop-zone" id="drop-zone">
+
+                    <div class="upload-icon">↑</div>
+
+                    <h3>Drop PDF files here</h3>
+
+                    <p>or click to browse your computer</p>
+
+                    <button
+                        class="secondary-button"
+                        id="browse-files"
+                        type="button">
+                        Browse Files
+                    </button>
+
+                </div>
+
+                <!-- SELECTED PDF FILES -->
+                <div class="file-list" id="file-list">
+
+                    <p>No documents added yet</p>
+
+                </div>
+
+            </section>
+
+            <!-- RIGHT PANEL: CONVERSION SETTINGS -->
+            <section class="panel conversion-panel">
+
+                <div class="panel-heading">
+
+                    <h2>Conversion</h2>
+
+                    <span class="panel-subtitle">
+                        Configure your output
+                    </span>
+
+                </div>
+
+                <!-- OUTPUT FORMAT -->
+                <div class="section-block">
+
+                    <label>Output Format</label>
+
+                    <div class="format-grid">
+
+                        <button
+                            class="format-card active"
+                            data-format="txt"
+                            type="button">
+
+                            <strong>TXT</strong>
+                            <span>Plain Text</span>
+
+                        </button>
+
+                        <button
+                            class="format-card"
+                            data-format="docx"
+                            type="button">
+
+                            <strong>DOCX</strong>
+                            <span>Word Document</span>
+
+                        </button>
+
+                        <button
+                            class="format-card"
+                            data-format="odt"
+                            type="button">
+
+                            <strong>ODT</strong>
+                            <span>OpenDocument</span>
+
+                        </button>
+
+                        <button
+                            class="format-card"
+                            data-format="rtf"
+                            type="button">
+
+                            <strong>RTF</strong>
+                            <span>Rich Text</span>
+
+                        </button>
+
+                        <button
+                            class="format-card"
+                            data-format="html"
+                            type="button">
+
+                            <strong>HTML</strong>
+                            <span>Web Document</span>
+
+                        </button>
+
+                        <button
+                            class="format-card"
+                            data-format="md"
+                            type="button">
+
+                            <strong>MD</strong>
+                            <span>Markdown</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- OCR SETTINGS -->
+                <div class="section-block">
+
+                    <label>OCR Settings</label>
+
+                    <div class="setting-row">
+
+                        <div>
+                            <strong>Enable OCR</strong>
+
+                            <p>
+                                Recognize text in scanned PDF documents
+                            </p>
+                        </div>
+
+                        <label class="toggle active" for="ocr-enabled">
+                            <input
+                                type="checkbox"
+                                id="ocr-enabled"
+                                checked
+                                hidden>
+                        </label>
+
+                    </div>
+
+                    <!-- OCR LANGUAGE -->
+                    <div class="language-setting">
+
+                        <label for="ocr-language">
+                            Recognition Language
+                        </label>
+
+                        <select id="ocr-language">
+
+                            <option value="eng">
+                                English
+                            </option>
+
+                            <option value="srp_latn">
+                                Serbian (Latin)
+                            </option>
+
+                            <option value="srp">
+                                Serbian (Cyrillic)
+                            </option>
+
+                            <option value="eng+srp_latn">
+                                English + Serbian (Latin)
+                            </option>
+
+                            <option value="eng+srp">
+                                English + Serbian (Cyrillic)
+                            </option>
+
+                            <option value="srp_latn+srp">
+                                Serbian (Latin + Cyrillic)
+                            </option>
+
+                            <option
+                                value="srp_latn+srp+eng"
+                                selected>
+                                English + Serbian (Latin + Cyrillic)
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- OUTPUT LOCATION -->
+                <div class="section-block">
+
+                    <label>Output Location</label>
+
+                    <div class="output-location">
+
+                        <span>📁</span>
+
+                        <span id="output-path">
+                            Choose output folder
+                        </span>
+
+                        <button
+                            class="browse-folder"
+                            id="browse-folder"
+                            type="button">
+                            Browse
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- CONVERT BUTTON -->
+                <button
+                    class="convert-button"
+                    id="convert-button"
+                    type="button">
+
+                    Convert Documents
+
+                    <span>→</span>
+
+                </button>
+
+                <!-- CONVERSION PROGRESS -->
+                <div class="progress-section" id="progress-section" hidden>
+
+                    <div class="progress-info">
+
+                        <span id="progress-message">
+                            Preparing conversion...
+                        </span>
+
+                        <span id="progress-percent">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div
+                            class="progress-bar"
+                            id="progress-bar">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <div class="footer-left">
+
+                Veggix PDF Converter
+
+                <span>•</span>
+
+                <span id="footer-status">
+                    Ready to convert
+                </span>
+
+            </div>
+
+            <div class="footer-right">
+
+                Powered by Poppler & Tesseract OCR
+
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!-- APPLICATION JAVASCRIPT -->
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

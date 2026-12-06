@@ -1,0 +1,58 @@
+{
+  "name": "veggix-pdf-converter",
+  "version": "1.0.0",
+  "description": "A modern PDF to text and document converter for Linux",
+  "main": "main.js",
+  "author": {
+    "name": "Veggix",
+    "email": "srdjan.baic@outlook.com"
+  },
+  "license": "ISC",
+  "scripts": {
+    "start": "electron .",
+    "dist:deb": "electron-builder --linux deb"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "Veggix PDF Converter",
+  "build": {
+    "appId": "org.veggix.pdfconverter",
+    "productName": "Veggix PDF Converter",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*",
+      "!assets/tessdata/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/tessdata",
+        "to": "tessdata",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "linux": {
+      "category": "Office",
+      "executableName": "veggix-pdf-converter",
+      "target": [
+        "deb"
+      ],
+      "icon": "build/icons"
+    },
+    "deb": {
+      "depends": [
+        "tesseract-ocr",
+        "poppler-utils",
+        "libreoffice-writer"
+      ]
+    }
+  },
+  "homepage": "https://github.com/srdjanbaic/VeggixPDFConverter"
+}

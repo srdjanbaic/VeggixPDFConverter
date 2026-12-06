@@ -1,0 +1,12 @@
+VEGGIX PDF CONVERTER - OCR TEST
+
+Ovo je testni dokument za proveru OCR funkcije.
+
+Aplikacija treba da prepozna sledeci tekst:
+
+Veggix PDF Converter podrzava konverziju PDF dokumenata.
+Podrzani formati su TXT, DOCX, ODT, RTF, HTML i Markdown.
+
+Brojevi za proveru: 1234567890
+
+OCR test je uspesno zavrsen.

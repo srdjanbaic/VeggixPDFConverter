@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.backup
+*.log
+.DS_Store
+.vscode/
+.idea/
+*.backup*
+test/tessdata_best/
