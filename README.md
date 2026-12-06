@@ -20,12 +20,14 @@ A modern PDF converter for Linux with OCR support for Serbian Latin, Serbian Cyr
 
 ## Installation
 
-Download the latest Debian package from [GitHub Releases](https://github.com/srdjanbaic/VeggixPDFConverter/releases).
+1. Open the [Releases](https://github.com/srdjanbaic/VeggixPDFConverter/releases) page.
+2. Download the latest `.deb` package.
+3. Open a terminal in the download directory.
+4. Install the application:
 
-Install it with:
-
-    sudo apt install "./Veggix PDF Converter-1.0.0-amd64.deb"
-
+```bash
+sudo apt install "./Veggix PDF Converter-1.0.0-amd64.deb"
+```
 ## Usage
 
 1. Launch Veggix PDF Converter.
