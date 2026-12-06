@@ -27,7 +27,8 @@
       "src/**/*",
       "assets/**/*",
       "!assets/tessdata/**",
-      "package.json"
+      "package.json",
+      "build/icons/**/*"
     ],
     "extraResources": [
       {
@@ -44,7 +45,13 @@
       "target": [
         "deb"
       ],
-      "icon": "build/icons"
+      "icon": "build/icons",
+      "syncDesktopName": true,
+      "desktop": {
+        "entry": {
+          "StartupWMClass": "Veggix PDF Converter"
+        }
+      }
     },
     "deb": {
       "depends": [
@@ -54,5 +61,6 @@
       ]
     }
   },
-  "homepage": "https://github.com/srdjanbaic/VeggixPDFConverter"
+  "homepage": "https://github.com/srdjanbaic/VeggixPDFConverter",
+  "desktopName": "Veggix PDF Converter"
 }

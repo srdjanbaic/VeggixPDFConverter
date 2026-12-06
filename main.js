@@ -1,6 +1,7 @@
 const {
     app,
     BrowserWindow,
+    nativeImage,
     ipcMain,
     dialog
 } = require('electron');
@@ -41,6 +42,7 @@ function createWindow() {
         minWidth: 900,
         minHeight: 600,
         title: 'Veggix PDF Converter',
+        icon: path.join(__dirname, 'build', 'icons', '512x512.png'),
         backgroundColor: '#f5f6fa',
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),
@@ -48,6 +50,15 @@ function createWindow() {
             nodeIntegration: false
         }
     });
+
+    const appIcon = nativeImage.createFromPath(
+        path.join(__dirname, 'build', 'icons', '512x512.png')
+    );
+
+    console.log('Ikonica učitana:', !appIcon.isEmpty());
+    console.log('Dimenzije ikonice:', appIcon.getSize());
+
+    mainWindow.setIcon(appIcon);
 
     mainWindow.loadFile(
         path.join(__dirname, 'src', 'index.html')
